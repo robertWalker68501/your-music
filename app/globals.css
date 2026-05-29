@@ -1,26 +1,98 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fbfaf7;
+  --foreground: #191714;
+  --card: #ffffff;
+  --card-foreground: #191714;
+  --primary: #d83f31;
+  --primary-foreground: #fffaf4;
+  --secondary: #253d5b;
+  --secondary-foreground: #f6f8fb;
+  --muted: #ebe5dc;
+  --muted-foreground: #675f55;
+  --accent: #e5b94f;
+  --accent-foreground: #211b10;
+  --popover: #ffffff;
+  --popover-foreground: #191714;
+  --destructive: #b42318;
+  --border: #ded6cb;
+  --input: #e7ded2;
+  --ring: #d83f31;
+}
+
+.dark {
+  --background: #12100d;
+  --foreground: #f7efe5;
+  --card: #1c1915;
+  --card-foreground: #f7efe5;
+  --primary: #ff6a55;
+  --primary-foreground: #24100d;
+  --secondary: #79a7d3;
+  --secondary-foreground: #071421;
+  --muted: #2b2721;
+  --muted-foreground: #b7ab9b;
+  --accent: #ffd36b;
+  --accent-foreground: #251b06;
+  --popover: #1c1915;
+  --popover-foreground: #f7efe5;
+  --destructive: #ff7a6b;
+  --border: #3c342b;
+  --input: #332d26;
+  --ring: #ff8a75;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
+  min-height: 100vh;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  outline-color: var(--ring);
+}
+
+.prose {
+  color: var(--foreground);
+}
+
+.prose a {
+  color: var(--primary);
 }
